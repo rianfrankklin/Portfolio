@@ -1,0 +1,189 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - /profile/main: Public portfolio identity & display fields (fullName <= 80, headline <= 140,
+//   bio <= 2000, availability <= 120, location <= 120, institution <= 140, program <= 120,
+//   email <= 120, githubUrl <= 200, linkedinUrl <= 240, showPhone: bool, displayPhone <= 32
+//   [must be '' when showPhone == false], focusAreas: list <= 16, updatedAt: optional ISO-8601).
+// - /projects/{projectId}: title <= 100, summary <= 260, description <= 4000,
+//   category in ['Web', 'Systems', 'ML / Data', 'Tools'], year <= 12, role <= 80,
+//   stack: list <= 12, repoUrl <= 300, liveUrl <= 300, featured: bool, isPublished: bool,
+//   order: number (-10000..10000), ownerId: string (immutable, <= 128), updatedAt: optional ISO-8601.
+// - /courses/{courseId}: title <= 140, issuer <= 100, year <= 24,
+//   kind in ['Course', 'Certification', 'Workshop', 'Specialization'],
+//   credentialUrl <= 300, notes <= 400, isPublished: bool,
+//   ownerId: string (immutable, <= 128), updatedAt: optional ISO-8601.
+// - /inquiries/{inquiryId}: Written exclusively by server Admin SDK (POST /api/inquiries).
+//   refCode <= 16, name <= 100, email <= 160,
+//   topic in ['Collaboration', 'Internship / Role', 'Project Feedback', 'General Note'],
+//   message <= 2500, status in ['unread', 'read', 'archived'], createdAt: ISO-8601 string.
+//
+// Access Matrix:
+// - /profile/{profileId}: get (profileId == 'main'): public; list: deny;
+//   create/update (profileId == 'main'): portfolio owner only; delete: deny.
+// - /projects/{projectId}: get/list: public when isPublished == true, else portfolio owner;
+//   create/update/delete: portfolio owner only (ownerId bound on create, immutable on update).
+// - /courses/{courseId}: get/list: public when isPublished == true, else portfolio owner;
+//   create/update/delete: portfolio owner only (ownerId bound on create, immutable on update).
+// - /inquiries/{inquiryId}: get/list/delete: portfolio owner only; create: deny (server-only);
+//   update: portfolio owner only (status field only, validated in enum).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isPortfolioOwner() {
+      return isAuthenticated()
+        && request.auth.token.email == 'rianfrankklin@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 160
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isOptionalHttpsUrl(url, maxLen) {
+      return url is string
+        && url.size() <= maxLen
+        && (url == '' || url.matches("^https://[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}(/[^ ]*)?$"));
+    }
+
+    function isOptionalIsoTimestamp(ts) {
+      return ts is string
+        && ts.size() <= 64
+        && (ts == '' || ts.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}([.]\\d+)?Z$"));
+    }
+
+    function isValidProfile(data) {
+      // Note: CEL cannot iterate over arbitrary list elements; focusAreas item type/length
+      // is sanitized in client StudioDrawer and capped here at 16 items.
+      return hasRequiredFields(data, ['fullName', 'headline', 'bio', 'email', 'showPhone'])
+        && hasOnlyAllowedFields(data, [
+          'fullName', 'headline', 'bio', 'availability', 'location',
+          'institution', 'program', 'email', 'githubUrl', 'linkedinUrl',
+          'showPhone', 'displayPhone', 'focusAreas', 'updatedAt'
+        ])
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 80
+        && data.headline is string && data.headline.size() >= 1 && data.headline.size() <= 140
+        && data.bio is string && data.bio.size() >= 1 && data.bio.size() <= 2000
+        && data.get('availability', '') is string && data.get('availability', '').size() <= 120
+        && data.get('location', '') is string && data.get('location', '').size() <= 120
+        && data.get('institution', '') is string && data.get('institution', '').size() <= 140
+        && data.get('program', '') is string && data.get('program', '').size() <= 120
+        && isValidEmail(data.email) && data.email.size() <= 120
+        && isOptionalHttpsUrl(data.get('githubUrl', ''), 200)
+        && isOptionalHttpsUrl(data.get('linkedinUrl', ''), 240)
+        && data.showPhone is bool
+        && data.get('displayPhone', '') is string && data.get('displayPhone', '').size() <= 32
+        && (data.showPhone == true || data.get('displayPhone', '') == '')
+        && data.get('focusAreas', []) is list && data.get('focusAreas', []).size() <= 16
+        && isOptionalIsoTimestamp(data.get('updatedAt', ''));
+    }
+
+    function isValidProject(data) {
+      // Note: CEL cannot iterate over arbitrary list elements; stack item type/length
+      // is sanitized in client StudioDrawer and capped here at 12 items.
+      return hasRequiredFields(data, ['title', 'summary', 'category', 'year', 'isPublished', 'ownerId'])
+        && hasOnlyAllowedFields(data, [
+          'title', 'summary', 'description', 'category', 'year', 'role',
+          'stack', 'repoUrl', 'liveUrl', 'featured', 'isPublished',
+          'order', 'ownerId', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 260
+        && data.get('description', '') is string && data.get('description', '').size() <= 4000
+        && data.category in ['Web', 'Systems', 'ML / Data', 'Tools']
+        && data.year is string && data.year.size() >= 1 && data.year.size() <= 12
+        && data.get('role', '') is string && data.get('role', '').size() <= 80
+        && data.get('stack', []) is list && data.get('stack', []).size() <= 12
+        && isOptionalHttpsUrl(data.get('repoUrl', ''), 300)
+        && isOptionalHttpsUrl(data.get('liveUrl', ''), 300)
+        && data.get('featured', false) is bool
+        && data.isPublished is bool
+        && data.get('order', 0) is number
+        && data.get('order', 0) >= -10000
+        && data.get('order', 0) <= 10000
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && isOptionalIsoTimestamp(data.get('updatedAt', ''));
+    }
+
+    function isValidCourse(data) {
+      return hasRequiredFields(data, ['title', 'issuer', 'year', 'kind', 'isPublished', 'ownerId'])
+        && hasOnlyAllowedFields(data, [
+          'title', 'issuer', 'year', 'kind', 'credentialUrl', 'notes',
+          'isPublished', 'ownerId', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.issuer is string && data.issuer.size() >= 1 && data.issuer.size() <= 100
+        && data.year is string && data.year.size() >= 1 && data.year.size() <= 24
+        && data.kind in ['Course', 'Certification', 'Workshop', 'Specialization']
+        && isOptionalHttpsUrl(data.get('credentialUrl', ''), 300)
+        && data.get('notes', '') is string && data.get('notes', '').size() <= 400
+        && data.isPublished is bool
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && isOptionalIsoTimestamp(data.get('updatedAt', ''));
+    }
+
+    match /profile/{profileId} {
+      allow get: if profileId == 'main';
+      allow list: if false;
+      allow create, update: if isPortfolioOwner()
+        && profileId == 'main'
+        && isValidProfile(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /projects/{projectId} {
+      allow get: if resource.data.get('isPublished', false) == true || isPortfolioOwner();
+      allow list: if resource.data.isPublished == true || isPortfolioOwner();
+      allow create: if isPortfolioOwner()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidProject(request.resource.data);
+      allow update: if isPortfolioOwner()
+        && areImmutableFieldsUnchanged(['ownerId'])
+        && isValidProject(request.resource.data);
+      allow delete: if isPortfolioOwner();
+    }
+
+    match /courses/{courseId} {
+      allow get: if resource.data.get('isPublished', false) == true || isPortfolioOwner();
+      allow list: if resource.data.isPublished == true || isPortfolioOwner();
+      allow create: if isPortfolioOwner()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidCourse(request.resource.data);
+      allow update: if isPortfolioOwner()
+        && areImmutableFieldsUnchanged(['ownerId'])
+        && isValidCourse(request.resource.data);
+      allow delete: if isPortfolioOwner();
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get, list: if isPortfolioOwner();
+      allow create: if false;
+      allow update: if isPortfolioOwner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['unread', 'read', 'archived'];
+      allow delete: if isPortfolioOwner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

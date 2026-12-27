@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "PortfolioProfile": {
+      "title": "Portfolio Profile",
+      "description": "Publicly readable portfolio identity, bio, focus areas, and optional public phone display.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "description": "Display name", "maxLength": 80 },
+        "headline": { "type": "string", "description": "Short hero headline", "maxLength": 140 },
+        "bio": { "type": "string", "description": "About section biography", "maxLength": 2000 },
+        "availability": { "type": "string", "description": "Current status line", "maxLength": 120 },
+        "location": { "type": "string", "description": "City and campus", "maxLength": 120 },
+        "institution": { "type": "string", "description": "University name", "maxLength": 140 },
+        "program": { "type": "string", "description": "Degree and year", "maxLength": 120 },
+        "email": { "type": "string", "description": "Public contact email", "maxLength": 120 },
+        "githubUrl": { "type": "string", "description": "GitHub profile URL", "maxLength": 200 },
+        "linkedinUrl": { "type": "string", "description": "LinkedIn profile URL", "maxLength": 240 },
+        "showPhone": { "type": "boolean", "description": "Whether phone number is publicly shown" },
+        "displayPhone": { "type": "string", "description": "Public phone string only populated when showPhone is true", "maxLength": 32 },
+        "focusAreas": { "type": "array", "description": "Skills and engineering areas", "maxItems": 16 },
+        "updatedAt": { "type": "string", "description": "ISO timestamp of last edit", "maxLength": 64 }
+      },
+      "required": ["fullName", "headline", "bio", "email", "showPhone"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A software project featured in the portfolio work index.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Project title", "maxLength": 100 },
+        "summary": { "type": "string", "description": "One-line index summary", "maxLength": 260 },
+        "description": { "type": "string", "description": "Detailed case study notes", "maxLength": 4000 },
+        "category": { "type": "string", "description": "Work category", "enum": ["Web", "Systems", "ML / Data", "Tools"] },
+        "year": { "type": "string", "description": "Year built", "maxLength": 12 },
+        "role": { "type": "string", "description": "Role on project", "maxLength": 80 },
+        "stack": { "type": "array", "description": "Tech stack tags", "maxItems": 12 },
+        "repoUrl": { "type": "string", "description": "GitHub repository URL", "maxLength": 300 },
+        "liveUrl": { "type": "string", "description": "Live demo URL", "maxLength": 300 },
+        "featured": { "type": "boolean", "description": "Highlight in index" },
+        "isPublished": { "type": "boolean", "description": "Public visibility flag" },
+        "order": { "type": "number", "description": "Display sort order" },
+        "ownerId": { "type": "string", "description": "UID of portfolio owner", "maxLength": 128 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 64 }
+      },
+      "required": ["title", "summary", "category", "year", "isPublished", "ownerId"]
+    },
+    "Course": {
+      "title": "Course or Certification",
+      "description": "Completed course, certification, or workshop listed in the transcript archive.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Course or certificate name", "maxLength": 140 },
+        "issuer": { "type": "string", "description": "Platform or issuing institution", "maxLength": 100 },
+        "year": { "type": "string", "description": "Completion year or term", "maxLength": 24 },
+        "kind": { "type": "string", "description": "Credential type", "enum": ["Course", "Certification", "Workshop", "Specialization"] },
+        "credentialUrl": { "type": "string", "description": "Verification URL", "maxLength": 300 },
+        "notes": { "type": "string", "description": "Key topics covered", "maxLength": 400 },
+        "isPublished": { "type": "boolean", "description": "Public visibility flag" },
+        "ownerId": { "type": "string", "description": "UID of portfolio owner", "maxLength": 128 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 64 }
+      },
+      "required": ["title", "issuer", "year", "kind", "isPublished", "ownerId"]
+    },
+    "Inquiry": {
+      "title": "Visitor Inquiry",
+      "description": "Contact form message submitted by a visitor via server API and managed only by the owner.",
+      "type": "object",
+      "properties": {
+        "refCode": { "type": "string", "description": "Short reference receipt code", "maxLength": 16 },
+        "name": { "type": "string", "description": "Sender name", "maxLength": 100 },
+        "email": { "type": "string", "description": "Sender email", "maxLength": 160 },
+        "topic": { "type": "string", "description": "Message topic", "enum": ["Collaboration", "Internship / Role", "Project Feedback", "General Note"] },
+        "message": { "type": "string", "description": "Message body", "maxLength": 2500 },
+        "status": { "type": "string", "description": "Inbox triage status", "enum": ["unread", "read", "archived"] },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 64 }
+      },
+      "required": ["refCode", "name", "email", "topic", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/profile/{profileId}": {
+      "schema": "PortfolioProfile",
+      "description": "Publicly readable portfolio metadata (main document) edited only by the owner."
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Portfolio project records; published items are public, edits are owner-only."
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Courses and certifications archive; published items are public, edits are owner-only."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Server-written visitor contact messages; readable and triageable only by the owner."
+    }
+  }
+}
