@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
-import { ArrowUpRight, Github, Pencil, X } from 'lucide-react';
+import { ArrowUpRight, Gamepad2, Github, Pencil, X } from 'lucide-react';
+import { FISH_COLLECTOR_DETAILS } from '../data/defaults';
 
-export function ProjectDrawer({ project, isOwner, onClose, onEdit }) {
+export function ProjectDrawer({ project, isOwner, onClose, onEdit, onToast }) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
@@ -11,6 +12,19 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit }) {
   }, [onClose]);
 
   if (!project) return null;
+
+  const isFishCollector = project.id === 'fish-collector';
+  const details = isFishCollector ? FISH_COLLECTOR_DETAILS : null;
+  const hasScratchUrl = Boolean(details?.scratchProjectUrl && details.scratchProjectUrl.trim());
+
+  function handleViewProjectClick(e) {
+    if (!hasScratchUrl) {
+      e.preventDefault();
+      onToast?.(
+        'Placeholder link — replace scratchProjectUrl in src/data/defaults.js with your Scratch URL.'
+      );
+    }
+  }
 
   return (
     <div
@@ -38,11 +52,17 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit }) {
         </div>
 
         <div className="drawer-body">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 10 }}>
             {!project.isPublished && <span className="row-draft">Draft</span>}
             {project.featured && (
               <span className="mono" style={{ color: 'var(--accent)' }}>
                 Featured
+              </span>
+            )}
+            {details && (
+              <span className="tech-badge">
+                <Gamepad2 size={12} aria-hidden="true" />
+                {details.technology}
               </span>
             )}
           </div>
@@ -59,6 +79,11 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit }) {
             }}
           >
             {project.title}
+            {details ? (
+              <span className="serif-italic" style={{ color: 'var(--ink-soft)', fontSize: '0.88em' }}>
+                {' '}— {details.subtitle}
+              </span>
+            ) : null}
           </h2>
 
           <p
@@ -75,12 +100,18 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit }) {
           <div className="dossier-list">
             <div className="dossier-row">
               <span className="mono dossier-key">Category</span>
-              <span className="dossier-val">{project.category}</span>
+              <span className="dossier-val">{details ? details.categoryLabel : project.category}</span>
             </div>
             <div className="dossier-row">
               <span className="mono dossier-key">Year</span>
               <span className="dossier-val">{project.year}</span>
             </div>
+            {details && (
+              <div className="dossier-row">
+                <span className="mono dossier-key">Course</span>
+                <span className="dossier-val">{details.course}</span>
+              </div>
+            )}
             {project.role && (
               <div className="dossier-row">
                 <span className="mono dossier-key">Role</span>
@@ -101,6 +132,69 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit }) {
             )}
           </div>
 
+          {details && (
+            <>
+              <div style={{ marginBottom: 24 }}>
+                <div className="mono" style={{ color: 'var(--ink-muted)', marginBottom: 10 }}>
+                  Key Features
+                </div>
+                <ul
+                  style={{
+                    margin: 0,
+                    paddingLeft: 18,
+                    color: 'var(--ink-soft)',
+                    lineHeight: 1.65,
+                    display: 'grid',
+                    gap: 6,
+                    fontSize: '0.94rem',
+                  }}
+                >
+                  {details.keyFeatures.map((feat) => (
+                    <li key={feat.title}>
+                      <strong style={{ color: 'var(--ink)' }}>{feat.title}:</strong> {feat.detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div style={{ marginBottom: 24 }}>
+                <div className="mono" style={{ color: 'var(--ink-muted)', marginBottom: 10 }}>
+                  Game Screens (Placeholder Previews)
+                </div>
+                <ul
+                  style={{
+                    margin: 0,
+                    paddingLeft: 18,
+                    color: 'var(--ink-soft)',
+                    lineHeight: 1.65,
+                    display: 'grid',
+                    gap: 6,
+                    fontSize: '0.94rem',
+                  }}
+                >
+                  {details.gameScreens.map((s) => (
+                    <li key={s.index}>
+                      <strong style={{ color: 'var(--ink)' }}>{s.name}:</strong> {s.caption}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div style={{ marginBottom: 24 }}>
+                <div className="mono" style={{ color: 'var(--ink-muted)', marginBottom: 10 }}>
+                  Skills Demonstrated
+                </div>
+                <div className="tag-row">
+                  {details.skillsDemonstrated.map((skill) => (
+                    <span className="tag" key={skill}>
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
           {project.description && (
             <div style={{ marginBottom: 28 }}>
               <div className="mono" style={{ color: 'var(--ink-muted)', marginBottom: 10 }}>
@@ -120,6 +214,17 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit }) {
           )}
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            {details && (
+              <a
+                href={hasScratchUrl ? details.scratchProjectUrl : '#fish-collector-project-link'}
+                target={hasScratchUrl ? '_blank' : undefined}
+                rel={hasScratchUrl ? 'noopener noreferrer' : undefined}
+                className="btn btn-primary"
+                onClick={handleViewProjectClick}
+              >
+                View Project <ArrowUpRight size={16} />
+              </a>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

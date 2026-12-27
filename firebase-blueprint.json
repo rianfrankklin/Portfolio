@@ -30,7 +30,7 @@
         "title": { "type": "string", "description": "Project title", "maxLength": 100 },
         "summary": { "type": "string", "description": "One-line index summary", "maxLength": 260 },
         "description": { "type": "string", "description": "Detailed case study notes", "maxLength": 4000 },
-        "category": { "type": "string", "description": "Work category", "enum": ["Web", "Systems", "ML / Data", "Tools"] },
+        "category": { "type": "string", "description": "Work category", "enum": ["Web", "Game Dev", "Systems", "ML / Data", "Tools"] },
         "year": { "type": "string", "description": "Year built", "maxLength": 12 },
         "role": { "type": "string", "description": "Role on project", "maxLength": 80 },
         "stack": { "type": "array", "description": "Tech stack tags", "maxItems": 12 },

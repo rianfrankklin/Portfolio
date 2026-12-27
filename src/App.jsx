@@ -45,6 +45,7 @@ import { CropMarks, SealStamp } from './components/SealStamp';
 import { KineticField } from './components/KineticField';
 import { HeroSculpture3D } from './components/HeroSculpture3D';
 import { WavePlate3D } from './components/WavePlate3D';
+import { FishCollectorSpotlight } from './components/FishCollectorSpotlight';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { StudioDrawer } from './components/StudioDrawer';
 
@@ -686,6 +687,14 @@ export default function App() {
                 ))}
               </div>
             )}
+
+            {(category === 'All' || category === 'Game Dev') && (
+              <FishCollectorSpotlight
+                project={visibleProjects.find((p) => p.id === 'fish-collector')}
+                onOpenDrawer={(proj) => setSelectedProject(proj)}
+                onToast={showToast}
+              />
+            )}
           </div>
         </section>
 
@@ -1116,6 +1125,7 @@ export default function App() {
         isOwner={isOwner}
         onClose={() => setSelectedProject(null)}
         onEdit={(proj) => openStudio('projects', proj)}
+        onToast={showToast}
       />
 
       <StudioDrawer

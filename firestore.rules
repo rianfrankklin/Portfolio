@@ -6,7 +6,7 @@ rules_version = '2';
 //   email <= 120, githubUrl <= 200, linkedinUrl <= 240, showPhone: bool, displayPhone <= 32
 //   [must be '' when showPhone == false], focusAreas: list <= 16, updatedAt: optional ISO-8601).
 // - /projects/{projectId}: title <= 100, summary <= 260, description <= 4000,
-//   category in ['Web', 'Systems', 'ML / Data', 'Tools'], year <= 12, role <= 80,
+//   category in ['Web', 'Game Dev', 'Systems', 'ML / Data', 'Tools'], year <= 12, role <= 80,
 //   stack: list <= 12, repoUrl <= 300, liveUrl <= 300, featured: bool, isPublished: bool,
 //   order: number (-10000..10000), ownerId: string (immutable, <= 128), updatedAt: optional ISO-8601.
 // - /courses/{courseId}: title <= 140, issuer <= 100, year <= 24,
@@ -108,7 +108,7 @@ service cloud.firestore {
         && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
         && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 260
         && data.get('description', '') is string && data.get('description', '').size() <= 4000
-        && data.category in ['Web', 'Systems', 'ML / Data', 'Tools']
+        && data.category in ['Web', 'Game Dev', 'Systems', 'ML / Data', 'Tools']
         && data.year is string && data.year.size() >= 1 && data.year.size() <= 12
         && data.get('role', '') is string && data.get('role', '').size() <= 80
         && data.get('stack', []) is list && data.get('stack', []).size() <= 12
