@@ -143,6 +143,32 @@ export const DEFAULT_PROJECTS = [
     isPublished: true,
     order: 2,
   },
+  {
+    id: 'judgeit',
+    title: 'JudgeIt',
+    summary:
+      'Role-based Java & Spring Boot coding assessment platform for classroom practice — 5-member team project; contributed the User Management module.',
+    description:
+      "JudgeIt is a collaborative 5-member team project building a role-based coding assessment and explainable grading platform for classroom programming practice.\n\nPlatform Roles:\n• Students: Register and log in securely, view assigned and completed tasks, submit code, and review results, submission history, and leaderboards.\n• Teachers: Create, edit, delete, and assign programming problems, and review student submissions.\n• Administrators: Register teacher accounts and manage their login credentials.\n\nMy Contribution:\nCompleted the User Management module (PR #1, branch rian-user-management — \"Complete user management\", commits edb0eff and ab8ba04).\n\nTech Stack:\nJava 21, Spring Boot, Spring MVC, Spring Data JPA, Maven, Thymeleaf, HTML, MySQL, Jakarta Bean Validation, BCrypt password hashing, and role-based authorization.\n\nRepository hosted on teammate sabareeshwaran1302's GitHub account with full team contribution history preserved.",
+    category: 'Web',
+    year: '2026',
+    role: 'Team Contributor (5-Member Team) · User Management',
+    stack: [
+      'Java 21',
+      'Spring Boot',
+      'Spring MVC',
+      'Spring Data JPA',
+      'Thymeleaf',
+      'MySQL',
+      'BCrypt',
+      'Maven',
+    ],
+    repoUrl: 'https://github.com/sabareeshwaran1302/JudgeIt',
+    liveUrl: '',
+    featured: true,
+    isPublished: true,
+    order: 3,
+  },
 ];
 
 export const PROJECT_CATEGORIES = ['All', 'Web', 'Game Dev', 'Systems', 'ML / Data', 'Tools'];
