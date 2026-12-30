@@ -46,6 +46,7 @@ import { KineticField } from './components/KineticField';
 import { HeroSculpture3D } from './components/HeroSculpture3D';
 import { WavePlate3D } from './components/WavePlate3D';
 import { FishCollectorSpotlight } from './components/FishCollectorSpotlight';
+import { JudgeItSpotlight } from './components/JudgeItSpotlight';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { StudioDrawer } from './components/StudioDrawer';
 
@@ -693,6 +694,13 @@ export default function App() {
                 project={visibleProjects.find((p) => p.id === 'fish-collector')}
                 onOpenDrawer={(proj) => setSelectedProject(proj)}
                 onToast={showToast}
+              />
+            )}
+
+            {(category === 'All' || category === 'Web') && (
+              <JudgeItSpotlight
+                project={visibleProjects.find((p) => p.id === 'judgeit')}
+                onOpenDrawer={(proj) => setSelectedProject(proj)}
               />
             )}
           </div>
