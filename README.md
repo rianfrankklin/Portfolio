@@ -17,7 +17,6 @@ Personal portfolio website for **Rian Frankklin F** — 2nd-year B.E. Computer S
 - **Procedural harmonic wave field (`src/components/WavePlate3D.jsx`):** Cursor-reactive 3D ribbon wave surface in the About section.
 - **Editorial typography & themes:** `Instrument Serif`, `Space Grotesk`, `Plus Jakarta Sans`, and `JetBrains Mono` with **Archival Paper** (light) and **Drafting Room** (dark) modes.
 - **Project Index, Spotlights & Case Sheets:** Filterable categories (`All`, `Web`, `Game Dev`, `Systems`, `ML / Data`, `Tools`), Index rows vs. Gallery Plates toggle, dedicated spotlights for `Fish Collector` and `JudgeIt`, and slide-over case-study drawer (`src/components/ProjectDrawer.jsx`).
-- **DSA & LeetCode Practice Archive (`src/components/PracticeArchive.jsx`):** Filterable repository log indexing 22 C/C++ files from [`rianfrankklin/DSA`](https://github.com/rianfrankklin/DSA) and 2 solutions from [`rianfrankklin/Leetcode`](https://github.com/rianfrankklin/Leetcode).
 - **Print-Ready CV / Resume Drawer (`src/components/ResumeDrawer.jsx`):** ATS-clean single-page print/PDF sheet synced directly with portfolio data and phone privacy settings.
 - **Courses & Certifications Archive:** Structured transcript ledger ready for verified credentials.
 - **Correspondence Desk (`POST /api/inquiries`):** Express API with field validation, honeypot spam protection, per-IP rate limiting, and Firestore persistence returning a confirmation reference receipt.
@@ -49,7 +48,6 @@ Personal portfolio website for **Rian Frankklin F** — 2nd-year B.E. Computer S
         ├── WavePlate3D.jsx
         ├── FishCollectorSpotlight.jsx
         ├── JudgeItSpotlight.jsx
-        ├── PracticeArchive.jsx
         ├── SealStamp.jsx
         ├── ProjectDrawer.jsx
         ├── ResumeDrawer.jsx

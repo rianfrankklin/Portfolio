@@ -47,7 +47,6 @@ import { HeroSculpture3D } from './components/HeroSculpture3D';
 import { WavePlate3D } from './components/WavePlate3D';
 import { FishCollectorSpotlight } from './components/FishCollectorSpotlight';
 import { JudgeItSpotlight } from './components/JudgeItSpotlight';
-import { PracticeArchive } from './components/PracticeArchive';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { ResumeDrawer } from './components/ResumeDrawer';
 import { StudioDrawer } from './components/StudioDrawer';
@@ -836,8 +835,6 @@ export default function App() {
                 </table>
               </div>
             )}
-
-            <PracticeArchive />
           </div>
         </section>
 

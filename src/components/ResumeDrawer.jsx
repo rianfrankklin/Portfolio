@@ -107,19 +107,6 @@ export function ResumeDrawer({ open, profile, projects, courses, onClose }) {
               ))}
             </section>
 
-            <section className="resume-sec">
-              <h3 className="resume-sec-title">Coding Practice Repositories</h3>
-              <p className="resume-text">
-                <strong>DSA (C / C++):</strong> 22 implementation files covering arrays, recursion,
-                linked lists, stack, queue, binary/BST/AVL trees, sorting, graph traversals,
-                connected components, and cycle detection — github.com/{githubHandle}/DSA
-              </p>
-              <p className="resume-text" style={{ marginTop: 6 }}>
-                <strong>LeetCode (Python / C):</strong> #1 Two Sum (Python), #2 Add Two Numbers (C)
-                — github.com/{githubHandle}/Leetcode
-              </p>
-            </section>
-
             {publishedCourses.length > 0 && (
               <section className="resume-sec">
                 <h3 className="resume-sec-title">Courses &amp; Certifications</h3>
