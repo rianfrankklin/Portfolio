@@ -49,6 +49,7 @@ import { FishCollectorSpotlight } from './components/FishCollectorSpotlight';
 import { JudgeItSpotlight } from './components/JudgeItSpotlight';
 import { PracticeArchive } from './components/PracticeArchive';
 import { ProjectDrawer } from './components/ProjectDrawer';
+import { ResumeDrawer } from './components/ResumeDrawer';
 import { StudioDrawer } from './components/StudioDrawer';
 
 function formatIstClock() {
@@ -89,6 +90,7 @@ export default function App() {
   const [viewMode, setViewMode] = useState('index');
   const [selectedProject, setSelectedProject] = useState(null);
   const [studioOpen, setStudioOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [studioTab, setStudioTab] = useState('projects');
   const [editingProjectInit, setEditingProjectInit] = useState(null);
 
@@ -398,6 +400,16 @@ export default function App() {
               title={`Switch to ${theme === 'paper' ? 'Drafting Room' : 'Archival Paper'} mode`}
             >
               {theme === 'paper' ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+
+            <button
+              type="button"
+              className="studio-trigger"
+              onClick={() => setResumeOpen(true)}
+              id="resume-open-btn"
+              style={{ borderColor: 'var(--rule)' }}
+            >
+              <span>CV / Resume</span>
             </button>
 
             <button
@@ -1137,6 +1149,14 @@ export default function App() {
         onClose={() => setSelectedProject(null)}
         onEdit={(proj) => openStudio('projects', proj)}
         onToast={showToast}
+      />
+
+      <ResumeDrawer
+        open={resumeOpen}
+        profile={profile}
+        projects={projects}
+        courses={courses}
+        onClose={() => setResumeOpen(false)}
       />
 
       <StudioDrawer
