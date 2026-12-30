@@ -29,9 +29,8 @@ export const FISH_COLLECTOR_DETAILS = {
   course: 'Harvard CS50x 2026',
   status: 'Completed',
   categoryLabel: 'Game Development / Problem Solving',
-  placeholderUrlNote: 'Replace with your Scratch project URL in src/data/defaults.js',
-  // Set your real Scratch project URL here once published (e.g. "https://scratch.mit.edu/projects/...")
-  scratchProjectUrl: '',
+  placeholderUrlNote: 'Linked to rianfrankklin/CS50x/fish-collector',
+  scratchProjectUrl: 'https://github.com/rianfrankklin/CS50x/tree/main/fish-collector',
   keyFeatures: [
     {
       title: 'Player Movement',
@@ -137,7 +136,7 @@ export const DEFAULT_PROJECTS = [
     year: '2026',
     role: 'Creator & Developer · CS50x 2026',
     stack: ['Scratch', 'Event-Driven Logic', 'Collision Detection', 'Game States'],
-    repoUrl: '',
+    repoUrl: 'https://github.com/rianfrankklin/CS50x/tree/main/fish-collector',
     liveUrl: '',
     featured: true,
     isPublished: true,
