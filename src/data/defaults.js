@@ -29,8 +29,8 @@ export const FISH_COLLECTOR_DETAILS = {
   course: 'Harvard CS50x 2026 · Week 0 Problem Set',
   status: 'Completed',
   categoryLabel: 'Game Development / Problem Solving',
-  placeholderUrlNote: 'Linked to rianfrankklin/CS50x/fish-collector',
-  scratchProjectUrl: 'https://github.com/rianfrankklin/CS50x/tree/main/fish-collector',
+  placeholderUrlNote: 'Linked to rianfrankklin/CS50x/week-0-problem-set',
+  scratchProjectUrl: 'https://github.com/rianfrankklin/CS50x/tree/main/week-0-problem-set',
   keyFeatures: [
     {
       title: 'Player Movement',
@@ -136,7 +136,7 @@ export const DEFAULT_PROJECTS = [
     year: '2026',
     role: 'Creator & Developer · CS50x Week 0',
     stack: ['Scratch', 'Event-Driven Logic', 'Collision Detection', 'Game States'],
-    repoUrl: 'https://github.com/rianfrankklin/CS50x/tree/main/fish-collector',
+    repoUrl: 'https://github.com/rianfrankklin/CS50x/tree/main/week-0-problem-set',
     liveUrl: '',
     featured: true,
     isPublished: true,
