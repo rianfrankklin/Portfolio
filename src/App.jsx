@@ -50,6 +50,7 @@ import { FishCollectorSpotlight } from './components/FishCollectorSpotlight';
 import { JudgeItSpotlight } from './components/JudgeItSpotlight';
 import { ProjectCardVisual } from './components/ProjectCardVisual';
 import { EngineeringLab } from './components/EngineeringLab';
+import { SkillsOrbit } from './components/SkillsOrbit';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { ResumeDrawer } from './components/ResumeDrawer';
 import { CommandPalette } from './components/CommandPalette';
@@ -418,6 +419,7 @@ export default function App() {
           <nav className="nav-links" aria-label="Primary navigation">
             <a href="#work" className={activeSection === 'work' ? 'active' : ''}>Work</a>
             <a href="#lab" className={activeSection === 'lab' ? 'active' : ''}>Lab</a>
+            <a href="#skills" className={activeSection === 'skills' ? 'active' : ''}>Skills</a>
             <a href="#courses" className={activeSection === 'courses' ? 'active' : ''}>Courses</a>
             <a href="#about" className={activeSection === 'about' ? 'active' : ''}>About</a>
             <a href="#contact" className={activeSection === 'contact' ? 'active' : ''}>Contact</a>
@@ -889,12 +891,14 @@ export default function App() {
           </div>
         </section>
 
+        <SkillsOrbit />
+
         {/* About */}
         <section className="section" id="about">
           <div className="container">
             <div className="section-header reveal">
               <div>
-                <div className="mono section-index">03 / Profile &amp; Notes</div>
+                <div className="mono section-index">05 / Profile &amp; Notes</div>
                 <h2 className="section-title">
                   About <span className="serif-italic">the Builder</span>
                 </h2>
@@ -948,7 +952,7 @@ export default function App() {
           <div className="container">
             <div className="contact-grid">
               <div className="reveal">
-                <div className="mono section-index">04 / Correspondence</div>
+                <div className="mono section-index">06 / Correspondence</div>
                 <h2 className="contact-heading">
                   Let&apos;s build something <span className="serif-italic">worth keeping.</span>
                 </h2>

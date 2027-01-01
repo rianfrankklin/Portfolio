@@ -2731,3 +2731,175 @@ main,
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+   Interactive Orbital Skills Constellation
+   ============================================================================ */
+.skills-orbit-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.68fr) minmax(0, 1.32fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.skills-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skills-tab {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.skills-tab:hover {
+  border-color: var(--rule-strong);
+}
+
+.skills-tab.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.skills-tab-num {
+  color: var(--accent);
+  font-size: 0.68rem;
+}
+
+.skills-tab-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.skills-tab-meta strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.skills-tab-meta .mono {
+  color: var(--ink-muted);
+  font-size: 0.62rem;
+}
+
+.orbit-stage {
+  position: relative;
+  min-height: 360px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 50% 48%, var(--accent-soft), transparent 58%),
+    var(--bg-elevated);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--rule-strong);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-ring-inner {
+  width: 60%;
+  height: 62%;
+}
+
+.orbit-ring-outer {
+  width: 82%;
+  height: 80%;
+  opacity: 0.65;
+}
+
+.orbit-core {
+  position: relative;
+  z-index: 2;
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  background: var(--bg-solid);
+  border: 1.5px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  box-shadow: 0 0 0 10px var(--accent-soft);
+}
+
+.orbit-core strong {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.orbit-pill {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-solid);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.28s var(--ease);
+}
+
+.orbit-pill.inner {
+  border-color: var(--amber);
+}
+
+.orbit-caption {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.6rem;
+}
+
+@media (max-width: 860px) {
+  .skills-orbit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .orbit-stage {
+    min-height: 300px;
+  }
+
+  .orbit-pill {
+    padding: 5px 10px;
+    font-size: 0.62rem;
+  }
+
+  .orbit-core {
+    width: 96px;
+    height: 96px;
+  }
+}
