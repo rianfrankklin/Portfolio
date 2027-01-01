@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
+  ArrowUp,
   ArrowUpRight,
   Check,
   Copy,
@@ -481,6 +482,8 @@ export default function App() {
 
         <nav className={`mobile-nav ${mobileMenuOpen ? 'open' : ''}`} aria-label="Mobile navigation">
           <a href="#work" onClick={() => setMobileMenuOpen(false)}>Work</a>
+          <a href="#lab" onClick={() => setMobileMenuOpen(false)}>Lab</a>
+          <a href="#skills" onClick={() => setMobileMenuOpen(false)}>Skills</a>
           <a href="#courses" onClick={() => setMobileMenuOpen(false)}>Courses</a>
           <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
           <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
@@ -1238,6 +1241,16 @@ export default function App() {
         onOpenStudio={() => openStudio(unreadCount > 0 ? 'inbox' : 'projects')}
         onCopyEmail={handleCopyEmail}
       />
+
+      <button
+        type="button"
+        className={`back-to-top no-print ${scrolled ? 'visible' : ''}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Back to top"
+        id="back-to-top-btn"
+      >
+        <ArrowUp size={18} />
+      </button>
 
       {toastMsg && (
         <div className="toast" role="status" aria-live="polite">
