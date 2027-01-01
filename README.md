@@ -7,7 +7,7 @@ Personal portfolio website for **Rian Frankklin F** — 2nd-year B.E. Computer S
 ## Projects Featured
 
 1. **StudyForge** (`Web` · 2026) — Browser-based study habit tracker with daily goal ring, rolling 7-day bar chart, and localStorage persistence ([source](https://github.com/rianfrankklin/StudyForge)).
-2. **Fish Collector – 2D Underwater Game** (`Game Dev` · Harvard CS50x 2026) — Scratch arcade game with dedicated spotlight section, screenshot placeholders, key features, and skills demonstrated ([CS50x copy](https://github.com/rianfrankklin/CS50x/tree/main/fish-collector)).
+2. **Fish Collector – 2D Underwater Game** (`Game Dev` · Harvard CS50x 2026 Week 0 Problem Set) — Scratch arcade game with dedicated spotlight section, screenshot placeholders, key features, and skills demonstrated ([CS50x copy](https://github.com/rianfrankklin/CS50x/tree/main/fish-collector)).
 3. **JudgeIt** (`Web` · 2026, 5-Member Team Project) — Role-based Java 21 / Spring Boot coding assessment platform; verified contribution to the User Management module via PR #1 ([team repo](https://github.com/sabareeshwaran1302/JudgeIt)).
 
 ## Key Features

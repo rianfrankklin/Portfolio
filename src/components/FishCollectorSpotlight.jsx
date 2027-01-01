@@ -41,9 +41,10 @@ export function FishCollectorSpotlight({ project, onOpenDrawer, onToast }) {
           </h3>
 
           <p className="spotlight-desc">
-            A 2D underwater-themed arcade game developed using Scratch as part of Harvard&apos;s
-            CS50x 2026 course. Control a cat character swimming underwater, collect 10 fish to win,
-            and evade an enemy crab that continuously chases the player across the stage.
+            A 2D underwater-themed arcade game developed using Scratch as the Week 0 Problem Set for
+            Harvard&apos;s CS50x 2026 course. Control a cat character swimming underwater, collect 10
+            fish to win, and evade an enemy crab that continuously chases the player across the
+            stage.
           </p>
         </div>
 
