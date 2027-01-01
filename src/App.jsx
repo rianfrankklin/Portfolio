@@ -16,6 +16,7 @@ import {
   Plus,
   Send,
   Sun,
+  Terminal,
   X,
 } from 'lucide-react';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -49,6 +50,7 @@ import { FishCollectorSpotlight } from './components/FishCollectorSpotlight';
 import { JudgeItSpotlight } from './components/JudgeItSpotlight';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { ResumeDrawer } from './components/ResumeDrawer';
+import { CommandPalette } from './components/CommandPalette';
 import { StudioDrawer } from './components/StudioDrawer';
 
 function formatIstClock() {
@@ -92,6 +94,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [studioOpen, setStudioOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const [studioTab, setStudioTab] = useState('projects');
   const [editingProjectInit, setEditingProjectInit] = useState(null);
 
@@ -186,6 +189,18 @@ export default function App() {
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
   }, [loadingContent, projects.length, courses.length]);
+
+  // Global Ctrl+K / Cmd+K command palette shortcut
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   // Open studio if ?studio=1 is present
   useEffect(() => {
@@ -406,6 +421,18 @@ export default function App() {
           </nav>
 
           <div className="masthead-actions">
+            <button
+              type="button"
+              className="cmd-trigger"
+              onClick={() => setCmdOpen(true)}
+              id="cmd-open-btn"
+              aria-label="Open command palette"
+              title="Open Command Palette (Ctrl+K)"
+            >
+              <Terminal size={13} aria-hidden="true" />
+              <span className="cmd-trigger-label">⌘K</span>
+            </button>
+
             <button
               type="button"
               className="icon-btn"
@@ -1185,6 +1212,18 @@ export default function App() {
           setEditingProjectInit(null);
         }}
         onToast={showToast}
+      />
+
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        projects={visibleProjects}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'paper' ? 'dark' : 'paper'))}
+        onOpenProject={(proj) => setSelectedProject(proj)}
+        onOpenResume={() => setResumeOpen(true)}
+        onOpenStudio={() => openStudio(unreadCount > 0 ? 'inbox' : 'projects')}
+        onCopyEmail={handleCopyEmail}
       />
 
       {toastMsg && (
