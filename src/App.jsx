@@ -49,6 +49,7 @@ import { WavePlate3D } from './components/WavePlate3D';
 import { FishCollectorSpotlight } from './components/FishCollectorSpotlight';
 import { JudgeItSpotlight } from './components/JudgeItSpotlight';
 import { ProjectCardVisual } from './components/ProjectCardVisual';
+import { EngineeringLab } from './components/EngineeringLab';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { ResumeDrawer } from './components/ResumeDrawer';
 import { CommandPalette } from './components/CommandPalette';
@@ -416,6 +417,7 @@ export default function App() {
 
           <nav className="nav-links" aria-label="Primary navigation">
             <a href="#work" className={activeSection === 'work' ? 'active' : ''}>Work</a>
+            <a href="#lab" className={activeSection === 'lab' ? 'active' : ''}>Lab</a>
             <a href="#courses" className={activeSection === 'courses' ? 'active' : ''}>Courses</a>
             <a href="#about" className={activeSection === 'about' ? 'active' : ''}>About</a>
             <a href="#contact" className={activeSection === 'contact' ? 'active' : ''}>Contact</a>
@@ -765,12 +767,14 @@ export default function App() {
           </div>
         </section>
 
+        <EngineeringLab />
+
         {/* Courses & Certifications */}
-        <section className="section section-band" id="courses">
+        <section className="section" id="courses">
           <div className="container">
             <div className="section-header reveal">
               <div>
-                <div className="mono section-index">02 / Learning Ledger</div>
+                <div className="mono section-index">03 / Learning Ledger</div>
                 <h2 className="section-title">
                   Courses &amp; <span className="serif-italic">Certifications</span>
                 </h2>
