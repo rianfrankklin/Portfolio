@@ -48,6 +48,7 @@ import { HeroSculpture3D } from './components/HeroSculpture3D';
 import { WavePlate3D } from './components/WavePlate3D';
 import { FishCollectorSpotlight } from './components/FishCollectorSpotlight';
 import { JudgeItSpotlight } from './components/JudgeItSpotlight';
+import { ProjectCardVisual } from './components/ProjectCardVisual';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { ResumeDrawer } from './components/ResumeDrawer';
 import { CommandPalette } from './components/CommandPalette';
@@ -90,7 +91,7 @@ export default function App() {
   const [loadingContent, setLoadingContent] = useState(true);
 
   const [category, setCategory] = useState('All');
-  const [viewMode, setViewMode] = useState('index');
+  const [viewMode, setViewMode] = useState('grid');
   const [selectedProject, setSelectedProject] = useState(null);
   const [studioOpen, setStudioOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -709,7 +710,7 @@ export default function App() {
                 ))}
               </div>
             ) : (
-              <div className="plate-grid">
+              <div className="plate-grid three-col">
                 {visibleProjects.map((project, idx) => (
                   <button
                     key={project.id}
@@ -717,9 +718,13 @@ export default function App() {
                     className="project-card"
                     onClick={() => setSelectedProject(project)}
                   >
-                    <div>
-                      <div className="card-top mono">
-                        <span>NO. {String(idx + 1).padStart(2, '0')} · {project.category}</span>
+                    <div style={{ width: '100%' }}>
+                      <ProjectCardVisual
+                        projectId={project.id}
+                        indexLabel={String(idx + 1).padStart(2, '0')}
+                      />
+                      <div className="card-top mono" style={{ marginTop: 16 }}>
+                        <span>{project.category}</span>
                         <span>{project.year}</span>
                       </div>
                       <h3 className="card-title">

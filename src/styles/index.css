@@ -2348,3 +2348,187 @@ main,
     display: none;
   }
 }
+
+/* ============================================================================
+   Coded Project Card Previews (StudyForge / Fish Collector / JudgeIt)
+   ============================================================================ */
+.project-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  gap: 18px;
+}
+
+.pv-box {
+  padding: 16px;
+  border-radius: 7px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pv-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.pv-emerald::before {
+  background: linear-gradient(90deg, var(--pine), transparent);
+}
+
+.pv-amber::before {
+  background: linear-gradient(90deg, var(--amber), transparent);
+}
+
+.pv-accent::before {
+  background: linear-gradient(90deg, var(--accent), var(--amber));
+}
+
+.pv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.6rem;
+  color: var(--ink-muted);
+}
+
+.pv-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  border: 1px solid currentColor;
+}
+
+.pv-pill.emerald {
+  color: var(--pine);
+  background: var(--pine-soft);
+}
+
+.pv-pill.amber {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.pv-pill.accent {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pv-studyforge {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 68px;
+}
+
+.pv-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: conic-gradient(var(--pine) 0% 72%, var(--rule) 72% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pv-ring-inner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.54rem;
+  color: var(--ink-soft);
+}
+
+.pv-bars {
+  flex: 1;
+  height: 52px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 6px;
+}
+
+.pv-bar {
+  border-radius: 2px 2px 0 0;
+  background: var(--rule-strong);
+  transition: transform 0.35s var(--ease), background 0.25s ease;
+}
+
+.pv-bar.today {
+  background: var(--pine);
+}
+
+.project-card:hover .pv-bar.today {
+  transform: scaleY(1.1);
+}
+
+.pv-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px 0;
+}
+
+.pv-node {
+  padding: 5px 8px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  background: var(--bg-elevated);
+}
+
+.pv-amber .pv-node.active {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.pv-accent .pv-node.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pv-node.end {
+  color: var(--ink);
+}
+
+.pv-arrow {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.pv-sub {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.56rem;
+  color: var(--ink-muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 980px) {
+  .plate-grid.three-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
