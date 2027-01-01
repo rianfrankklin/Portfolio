@@ -357,6 +357,16 @@ export function HeroSculpture3D() {
         });
       }
 
+      if (st.pulse > 0.01) {
+        const pr = (1 - st.pulse) * Math.min(width, height) * 0.48 + 18;
+        ctx.beginPath();
+        ctx.arc(width * 0.5, height * 0.5, pr, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${p.accent}, ${(st.pulse * 0.72).toFixed(3)})`;
+        ctx.lineWidth = 2.2 * st.pulse;
+        ctx.stroke();
+        st.pulse *= 0.92;
+      }
+
       if (readoutRef.current) {
         const degX = Math.round(((st.rx * 180) / Math.PI) % 360);
         const degY = Math.round(((st.ry * 180) / Math.PI) % 360);
@@ -380,6 +390,7 @@ export function HeroSculpture3D() {
   function onPointerDown(e) {
     const st = stateRef.current;
     st.isDown = true;
+    st.moved = false;
     st.lastX = e.clientX;
     st.lastY = e.clientY;
     setDragging(true);
@@ -391,6 +402,7 @@ export function HeroSculpture3D() {
     if (!st.isDown) return;
     const dx = e.clientX - st.lastX;
     const dy = e.clientY - st.lastY;
+    if (Math.hypot(dx, dy) > 2) st.moved = true;
     st.lastX = e.clientX;
     st.lastY = e.clientY;
     st.vy = dx * 0.008;
@@ -400,7 +412,12 @@ export function HeroSculpture3D() {
   }
 
   function onPointerUp(e) {
-    stateRef.current.isDown = false;
+    const st = stateRef.current;
+    if (!st.moved) {
+      st.pulse = 1;
+      st.vy += 0.045;
+    }
+    st.isDown = false;
     setDragging(false);
     e.currentTarget.releasePointerCapture?.(e.pointerId);
   }
@@ -417,11 +434,11 @@ export function HeroSculpture3D() {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         role="img"
-        aria-label={`Interactive 3D ${activeMeta.label} geometry — drag to rotate`}
+        aria-label={`Interactive 3D ${activeMeta.label} geometry — drag to rotate or click to pulse`}
       >
         <div className="sculpture-hud mono">
           <span className="sculpture-hint">
-            <Rotate3d size={12} /> Drag to Orbit
+            <Rotate3d size={12} /> Drag · Click to Pulse
           </span>
           <span ref={readoutRef}>RX 24° · RY -33°</span>
         </div>

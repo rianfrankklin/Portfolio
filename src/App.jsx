@@ -68,15 +68,17 @@ function formatIstClock() {
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('rf_theme') || 'paper';
+      return localStorage.getItem('rf_theme') || 'dark';
     } catch {
-      return 'paper';
+      return 'dark';
     }
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [istTime, setIstTime] = useState(formatIstClock);
   const [sealRotation, setSealRotation] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('work');
 
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(DEFAULT_PROFILE);
@@ -126,7 +128,7 @@ export default function App() {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#131210' : '#F4F0E8');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0A0908' : '#F4F0E8');
     }
   }, [theme]);
 
@@ -136,14 +138,27 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const sectionIds = ['work', 'lab', 'skills', 'courses', 'about', 'contact'];
     const onScroll = () => {
       const y = window.scrollY || 0;
       setSealRotation(y * 0.08);
+      setScrolled(y > 56);
       const maxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
       setScrollProgress(Math.min(100, Math.max(0, (y / maxScroll) * 100)));
+
+      // Determine active section based on scroll position
+      let current = 'work';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= 180) current = id;
+        }
+      }
+      setActiveSection(current);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -374,7 +389,7 @@ export default function App() {
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
-      <header className="masthead">
+      <header className={`masthead ${scrolled ? 'scrolled' : ''}`}>
         <div className="container masthead-inner">
           <a href="#top" className="brand" aria-label="Rian Frankklin F home">
             <span className="seal-wrap">
@@ -384,10 +399,10 @@ export default function App() {
           </a>
 
           <nav className="nav-links" aria-label="Primary navigation">
-            <a href="#work">Work</a>
-            <a href="#courses">Courses</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#work" className={activeSection === 'work' ? 'active' : ''}>Work</a>
+            <a href="#courses" className={activeSection === 'courses' ? 'active' : ''}>Courses</a>
+            <a href="#about" className={activeSection === 'about' ? 'active' : ''}>About</a>
+            <a href="#contact" className={activeSection === 'contact' ? 'active' : ''}>Contact</a>
           </nav>
 
           <div className="masthead-actions">

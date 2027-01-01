@@ -12,15 +12,17 @@
   --accent: #c84027;
   --accent-soft: rgba(200, 64, 39, 0.1);
   --accent-ink: #faf8f3;
+  --amber: #b36b18;
+  --amber-soft: rgba(179, 107, 24, 0.12);
   --pine: #1f4539;
   --pine-soft: rgba(31, 69, 57, 0.1);
   --shadow-sheet: 0 24px 60px rgba(23, 22, 20, 0.16);
   --shadow-plate: 0 18px 42px rgba(23, 22, 20, 0.08);
-  --header-bg: rgba(244, 240, 232, 0.82);
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --header-bg: rgba(244, 240, 232, 0.84);
+  --radius-sm: 4px;
+  --radius-md: 10px;
   --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-display: 'Sora', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --max-w: 1240px;
@@ -28,24 +30,26 @@
 }
 
 [data-theme='dark'] {
-  --bg: #131210;
-  --bg-elevated: rgba(27, 25, 22, 0.86);
-  --bg-band: rgba(24, 22, 19, 0.62);
-  --bg-inset: rgba(34, 31, 27, 0.78);
-  --bg-solid: #1b1916;
-  --ink: #ece6da;
-  --ink-soft: #c0b8aa;
-  --ink-muted: #8c8578;
-  --rule: rgba(236, 230, 218, 0.14);
-  --rule-strong: rgba(236, 230, 218, 0.32);
-  --accent: #e05a3e;
-  --accent-soft: rgba(224, 90, 62, 0.14);
-  --accent-ink: #131210;
-  --pine: #6ba58e;
-  --pine-soft: rgba(107, 165, 142, 0.14);
-  --shadow-sheet: 0 28px 70px rgba(0, 0, 0, 0.55);
-  --shadow-plate: 0 18px 48px rgba(0, 0, 0, 0.35);
-  --header-bg: rgba(19, 18, 16, 0.82);
+  --bg: #0a0908;
+  --bg-elevated: rgba(18, 16, 14, 0.88);
+  --bg-band: rgba(14, 13, 11, 0.72);
+  --bg-inset: rgba(24, 22, 19, 0.84);
+  --bg-solid: #12100e;
+  --ink: #f3efe6;
+  --ink-soft: #bcb4a6;
+  --ink-muted: #8a8275;
+  --rule: rgba(243, 239, 230, 0.1);
+  --rule-strong: rgba(243, 239, 230, 0.22);
+  --accent: #e56245;
+  --accent-soft: rgba(229, 98, 69, 0.14);
+  --accent-ink: #0a0908;
+  --amber: #e3a756;
+  --amber-soft: rgba(227, 167, 86, 0.14);
+  --pine: #5ab896;
+  --pine-soft: rgba(90, 184, 150, 0.14);
+  --shadow-sheet: 0 32px 80px rgba(0, 0, 0, 0.65);
+  --shadow-plate: 0 22px 54px rgba(0, 0, 0, 0.42);
+  --header-bg: rgba(10, 9, 8, 0.78);
 }
 
 *,
@@ -139,16 +143,44 @@ img {
   letter-spacing: -0.01em;
 }
 
-/* Header */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Header (transitions into a floating glass pill on scroll) */
 .masthead {
   position: sticky;
   top: 0;
   z-index: 40;
+  padding: 0;
   background: var(--header-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--rule);
-  transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
+  transition: all 0.35s var(--ease);
+}
+
+.masthead.scrolled {
+  top: 12px;
+  padding: 0 clamp(12px, 3vw, 24px);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  pointer-events: none;
+}
+
+.masthead.scrolled .masthead-inner {
+  pointer-events: auto;
+  max-width: 1120px;
+  height: 58px;
+  padding: 0 18px;
+  background: var(--header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
 }
 
 .masthead-inner {
@@ -157,16 +189,17 @@ img {
   justify-content: space-between;
   gap: 20px;
   height: 68px;
+  transition: all 0.35s var(--ease);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.96rem;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: -0.025em;
   white-space: nowrap;
 }
 
@@ -182,14 +215,15 @@ img {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 .nav-links a {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
+  font-weight: 500;
   color: var(--ink-soft);
   position: relative;
-  padding: 4px 0;
+  padding: 5px 0;
   transition: color 0.2s ease;
 }
 
@@ -199,18 +233,20 @@ img {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
-  background: var(--accent);
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--amber));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.28s var(--ease);
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--ink);
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
   transform: scaleX(1);
 }
 
