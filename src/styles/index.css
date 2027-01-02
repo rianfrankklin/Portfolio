@@ -2527,6 +2527,38 @@ main,
   border-top: 1px solid var(--rule);
 }
 
+.pv-moss::before {
+  background: linear-gradient(90deg, var(--pine), var(--amber));
+}
+
+.pv-pill.moss {
+  color: var(--pine);
+  background: var(--pine-soft);
+}
+
+.pv-moss .pv-node.active {
+  border-color: var(--pine);
+  color: var(--pine);
+  background: var(--pine-soft);
+}
+
+.lab-elsewhere-bar {
+  display: flex;
+  height: 8px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--rule);
+  gap: 2px;
+  margin: 4px 0 14px;
+}
+
+.lab-elsewhere-bar span {
+  display: block;
+  height: 100%;
+  transition: width 0.25s var(--ease);
+}
+
 @media (min-width: 980px) {
   .plate-grid.three-col {
     grid-template-columns: repeat(3, minmax(0, 1fr));
