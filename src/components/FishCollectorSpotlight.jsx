@@ -1,11 +1,21 @@
-import React from 'react';
-import { ArrowUpRight, FileText, Gamepad2, Monitor } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, FileText, Gamepad2, Maximize2, Monitor, X } from 'lucide-react';
 import { CropMarks } from './SealStamp';
 import { FISH_COLLECTOR_DETAILS } from '../data/defaults';
 
 export function FishCollectorSpotlight({ project, onOpenDrawer, onToast }) {
   const details = FISH_COLLECTOR_DETAILS;
   const hasRealUrl = Boolean(details.scratchProjectUrl && details.scratchProjectUrl.trim());
+  const [activeScreen, setActiveScreen] = useState(null);
+
+  useEffect(() => {
+    if (!activeScreen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setActiveScreen(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeScreen]);
 
   function handlePlaceholderClick(e) {
     if (!hasRealUrl) {
@@ -68,34 +78,48 @@ export function FishCollectorSpotlight({ project, onOpenDrawer, onToast }) {
         </div>
       </div>
 
-      {/* Screenshot / Scratch Preview Placeholders (zero invented images) */}
+      {/* Real Game Screenshots */}
       <div className="spotlight-block">
         <div className="spotlight-block-head">
           <span className="mono" style={{ color: 'var(--ink-muted)' }}>
-            Game Screens &amp; Preview Placeholders
+            Game Screens &amp; Live Captures
           </span>
           <span className="mono" style={{ color: 'var(--ink-muted)', fontSize: '0.64rem' }}>
-            Replace with real Scratch captures when ready
+            Click any screenshot to enlarge
           </span>
         </div>
 
         <div className="screen-placeholder-grid">
           {details.gameScreens.map((screen) => (
-            <div className="screen-placeholder" key={screen.index}>
+            <button
+              type="button"
+              className="screen-placeholder screen-shot-card"
+              key={screen.index}
+              onClick={() => setActiveScreen(screen)}
+              aria-label={`Enlarge ${screen.name} screenshot`}
+            >
               <div className="screen-placeholder-top mono">
                 <span>SCREEN {screen.index}</span>
-                <Monitor size={12} aria-hidden="true" />
+                <Maximize2 size={12} aria-hidden="true" />
               </div>
-              <div className="screen-placeholder-frame" aria-hidden="true">
-                <div className="screen-wire-bar" />
-                <div className="screen-wire-label mono">
-                  Screenshot Pending
-                </div>
-                <div className="screen-wire-bar short" />
+              <div className="screen-placeholder-frame screen-shot-frame">
+                {screen.image ? (
+                  <img
+                    src={screen.image}
+                    alt={screen.alt || screen.name}
+                    className="screen-shot-img"
+                    loading="lazy"
+                  />
+                ) : (
+                  <>
+                    <Monitor size={14} aria-hidden="true" />
+                    <div className="screen-wire-label mono">Screenshot Pending</div>
+                  </>
+                )}
               </div>
               <div className="screen-placeholder-name">{screen.name}</div>
               <p className="screen-placeholder-caption">{screen.caption}</p>
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -172,6 +196,40 @@ export function FishCollectorSpotlight({ project, onOpenDrawer, onToast }) {
           </span>
         )}
       </div>
+
+      {activeScreen && (
+        <div
+          className="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeScreen.name} screenshot preview`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveScreen(null);
+          }}
+        >
+          <div className="lightbox-panel">
+            <div className="lightbox-head">
+              <span className="mono" style={{ color: 'var(--ink-muted)' }}>
+                SCREEN {activeScreen.index} · {activeScreen.name.toUpperCase()}
+              </span>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setActiveScreen(null)}
+                aria-label="Close screenshot preview"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <img
+              src={activeScreen.image}
+              alt={activeScreen.alt || activeScreen.name}
+              className="lightbox-img"
+            />
+            <p className="lightbox-caption">{activeScreen.caption}</p>
+          </div>
+        </div>
+      )}
     </article>
   );
 }
