@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Activity, Gamepad2, RotateCcw, ShieldCheck } from 'lucide-react';
+import { Activity, Compass, Gamepad2, RotateCcw, ShieldCheck } from 'lucide-react';
 
 const LAB_DEMOS = [
   {
@@ -23,7 +23,20 @@ const LAB_DEMOS = [
     sub: 'Live state machine from CS50x Scratch game',
     icon: Gamepad2,
   },
+  {
+    id: 'elsewhere',
+    num: '04',
+    title: 'Elsewhere Budget Calc',
+    sub: 'Multi-currency trip cost breakdown preview',
+    icon: Compass,
+  },
 ];
+
+const ELSEWHERE_RATES = {
+  INR: { symbol: '₹', locale: 'en-IN', stay: 3800, food: 1200, transit: 500, exp: 800 },
+  USD: { symbol: '$', locale: 'en-US', stay: 120, food: 45, transit: 18, exp: 30 },
+  EUR: { symbol: '€', locale: 'de-DE', stay: 110, food: 40, transit: 15, exp: 25 },
+};
 
 const ROLES = ['Visitor', 'Student', 'Teacher', 'Administrator'];
 const ROUTES = [
@@ -55,6 +68,23 @@ export function EngineeringLab() {
   const [gameState, setGameState] = useState('START');
   const [score, setScore] = useState(0);
   const [gameLog, setGameLog] = useState(['[INIT] Stage loaded. Press START to play.']);
+
+  // Demo 4: Elsewhere Budget Calculator
+  const [currency, setCurrency] = useState('INR');
+  const [travelers, setTravelers] = useState(2);
+  const [nights, setNights] = useState(3);
+
+  const tripBudget = useMemo(() => {
+    const r = ELSEWHERE_RATES[currency];
+    const days = nights + 1;
+    const stay = r.stay * nights;
+    const food = r.food * days * travelers;
+    const transit = r.transit * days * travelers;
+    const exp = r.exp * days * travelers;
+    const total = stay + food + transit + exp;
+    const fmt = (n) => `${r.symbol}${Math.round(n).toLocaleString(r.locale)}`;
+    return { stay, food, transit, exp, total, perPerson: total / travelers, perDay: total / days, fmt };
+  }, [currency, travelers, nights]);
 
   function pushLog(entry) {
     setGameLog((prev) => [entry, ...prev].slice(0, 5));
@@ -305,6 +335,79 @@ export function EngineeringLab() {
                       {line}
                     </div>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {active === 'elsewhere' && (
+              <div className="lab-demo">
+                <div className="lab-demo-head mono">
+                  <span>ELSEWHERE · BUDGET ESTIMATOR</span>
+                  <span style={{ color: 'var(--pine)' }}>
+                    {travelers} {travelers === 1 ? 'TRAVELER' : 'TRAVELERS'} · {nights}N/{nights + 1}D
+                  </span>
+                </div>
+
+                <div className="lab-chip-group">
+                  <span className="mono" style={{ color: 'var(--ink-muted)' }}>Currency</span>
+                  <div className="tag-row">
+                    {Object.keys(ELSEWHERE_RATES).map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        className={`lab-pill ${currency === code ? 'active' : ''}`}
+                        onClick={() => setCurrency(code)}
+                      >
+                        {code} {ELSEWHERE_RATES[code].symbol}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="lab-controls">
+                  <div className="field">
+                    <label className="mono" htmlFor="lab-travelers">
+                      Travelers: {travelers}
+                    </label>
+                    <input
+                      id="lab-travelers"
+                      type="range"
+                      min="1"
+                      max="8"
+                      step="1"
+                      value={travelers}
+                      onChange={(e) => setTravelers(Number(e.target.value))}
+                    />
+                  </div>
+                  <div className="field" style={{ marginBottom: 0 }}>
+                    <label className="mono" htmlFor="lab-nights">
+                      Nights: {nights}
+                    </label>
+                    <input
+                      id="lab-nights"
+                      type="range"
+                      min="1"
+                      max="14"
+                      step="1"
+                      value={nights}
+                      onChange={(e) => setNights(Number(e.target.value))}
+                    />
+                  </div>
+                </div>
+
+                <div className="lab-elsewhere-bar" aria-hidden="true">
+                  <span style={{ width: `${(tripBudget.stay / tripBudget.total) * 100}%`, background: 'var(--pine)' }} />
+                  <span style={{ width: `${(tripBudget.food / tripBudget.total) * 100}%`, background: 'var(--accent)' }} />
+                  <span style={{ width: `${(tripBudget.transit / tripBudget.total) * 100}%`, background: 'var(--amber)' }} />
+                  <span style={{ width: `${(tripBudget.exp / tripBudget.total) * 100}%`, background: 'var(--ink-muted)' }} />
+                </div>
+
+                <div className="lab-terminal mono ok">
+                  <div>→ Stay ({nights} nights): {tripBudget.fmt(tripBudget.stay)} · Food: {tripBudget.fmt(tripBudget.food)}</div>
+                  <div>→ Transit: {tripBudget.fmt(tripBudget.transit)} · Experiences: {tripBudget.fmt(tripBudget.exp)}</div>
+                  <div style={{ marginTop: 6, color: 'var(--pine)' }}>
+                    ⇒ TOTAL {tripBudget.fmt(tripBudget.total)} · {tripBudget.fmt(tripBudget.perPerson)}/person · {tripBudget.fmt(tripBudget.perDay)}/day
+                  </div>
                 </div>
               </div>
             )}
