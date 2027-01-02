@@ -718,7 +718,7 @@ export default function App() {
                 ))}
               </div>
             ) : (
-              <div className="plate-grid three-col">
+              <div className="plate-grid">
                 {visibleProjects.map((project, idx) => (
                   <button
                     key={project.id}
