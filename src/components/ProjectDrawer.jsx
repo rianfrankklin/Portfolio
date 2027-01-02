@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { ArrowUpRight, Gamepad2, Github, Pencil, X } from 'lucide-react';
-import { FISH_COLLECTOR_DETAILS } from '../data/defaults';
+import { ArrowUpRight, Compass, Gamepad2, Github, Pencil, X } from 'lucide-react';
+import { ELSEWHERE_DETAILS, FISH_COLLECTOR_DETAILS } from '../data/defaults';
 
 export function ProjectDrawer({ project, isOwner, onClose, onEdit, onToast }) {
   useEffect(() => {
@@ -14,7 +14,9 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit, onToast }) {
   if (!project) return null;
 
   const isFishCollector = project.id === 'fish-collector';
+  const isElsewhere = project.id === 'elsewhere';
   const details = isFishCollector ? FISH_COLLECTOR_DETAILS : null;
+  const elsewhereDetails = isElsewhere ? ELSEWHERE_DETAILS : null;
   const hasScratchUrl = Boolean(details?.scratchProjectUrl && details.scratchProjectUrl.trim());
 
   function handleViewProjectClick(e) {
@@ -65,6 +67,12 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit, onToast }) {
                 {details.technology}
               </span>
             )}
+            {elsewhereDetails && (
+              <span className="tech-badge">
+                <Compass size={12} aria-hidden="true" />
+                {elsewhereDetails.technology}
+              </span>
+            )}
           </div>
 
           <h2
@@ -82,6 +90,11 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit, onToast }) {
             {details ? (
               <span className="serif-italic" style={{ color: 'var(--ink-soft)', fontSize: '0.88em' }}>
                 {' '}— {details.subtitle}
+              </span>
+            ) : null}
+            {elsewhereDetails ? (
+              <span className="serif-italic" style={{ color: 'var(--ink-soft)', fontSize: '0.88em' }}>
+                {' '}— {elsewhereDetails.subtitle}
               </span>
             ) : null}
           </h2>
@@ -188,6 +201,59 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit, onToast }) {
                   {details.skillsDemonstrated.map((skill) => (
                     <span className="tag" key={skill}>
                       {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {elsewhereDetails && (
+            <>
+              <div style={{ marginBottom: 24 }}>
+                <div className="mono" style={{ color: 'var(--ink-muted)', marginBottom: 10 }}>
+                  Interactive Planning Modules
+                </div>
+                <ul
+                  style={{
+                    margin: 0,
+                    paddingLeft: 18,
+                    color: 'var(--ink-soft)',
+                    lineHeight: 1.65,
+                    display: 'grid',
+                    gap: 6,
+                    fontSize: '0.94rem',
+                  }}
+                >
+                  {elsewhereDetails.modules.map((mod) => (
+                    <li key={mod.title}>
+                      <strong style={{ color: 'var(--ink)' }}>{mod.title}:</strong> {mod.detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div style={{ marginBottom: 24 }}>
+                <div className="mono" style={{ color: 'var(--ink-muted)', marginBottom: 10 }}>
+                  Curated Destinations (8 Guides)
+                </div>
+                <div className="tag-row">
+                  {elsewhereDetails.destinations.map((place) => (
+                    <span className="tag" key={place}>
+                      {place}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ marginBottom: 24 }}>
+                <div className="mono" style={{ color: 'var(--ink-muted)', marginBottom: 10 }}>
+                  Client Persistence (localStorage Keys)
+                </div>
+                <div className="tag-row">
+                  {elsewhereDetails.storageKeys.map((keyName) => (
+                    <span className="tag mono" key={keyName}>
+                      {keyName}
                     </span>
                   ))}
                 </div>
