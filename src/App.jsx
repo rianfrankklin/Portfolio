@@ -49,6 +49,7 @@ import { HeroSculpture3D } from './components/HeroSculpture3D';
 import { WavePlate3D } from './components/WavePlate3D';
 import { FishCollectorSpotlight } from './components/FishCollectorSpotlight';
 import { JudgeItSpotlight } from './components/JudgeItSpotlight';
+import { ElsewhereSpotlight } from './components/ElsewhereSpotlight';
 import { ProjectCardVisual } from './components/ProjectCardVisual';
 import { EngineeringLab } from './components/EngineeringLab';
 import { SkillsOrbit } from './components/SkillsOrbit';
@@ -766,6 +767,13 @@ export default function App() {
             {(category === 'All' || category === 'Web') && (
               <JudgeItSpotlight
                 project={visibleProjects.find((p) => p.id === 'judgeit')}
+                onOpenDrawer={(proj) => setSelectedProject(proj)}
+              />
+            )}
+
+            {(category === 'All' || category === 'Web') && (
+              <ElsewhereSpotlight
+                project={visibleProjects.find((p) => p.id === 'elsewhere')}
                 onOpenDrawer={(proj) => setSelectedProject(proj)}
               />
             )}
