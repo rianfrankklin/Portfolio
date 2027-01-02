@@ -107,6 +107,61 @@ export const FISH_COLLECTOR_DETAILS = {
     'Successfully developed a playable 2D arcade game with multiple game states, scoring mechanics, enemy behaviour, and restart functionality. This project strengthened my understanding of programming fundamentals and logical problem-solving.',
 };
 
+export const ELSEWHERE_DETAILS = {
+  id: 'elsewhere',
+  subtitle: 'Slow Travel Discovery & Getaway Planner',
+  projectType: 'Web Application',
+  technology: 'Vanilla HTML, CSS & JS',
+  liveUrl: 'https://rianfrankklin.github.io/elsewhere-travel-planner/',
+  repoUrl: 'https://github.com/rianfrankklin/elsewhere-travel-planner',
+  status: 'Live on GitHub Pages',
+  destinations: [
+    'Vernazza · Italy',
+    'Kyoto · Japan',
+    'Lofoten · Norway',
+    'Azenhas do Mar · Portugal',
+    'Copenhagen · Denmark',
+    'Milos · Greece',
+    'Hampi · India',
+    'Oaxaca · Mexico',
+  ],
+  modules: [
+    {
+      title: 'Curated Destination Guides',
+      detail: '8 places with coordinates, pace, budget tier, highlights, getting-around tips, and local notes inside an editorial modal.',
+    },
+    {
+      title: 'Day-by-Day Itinerary Builder',
+      detail: 'Add or remove up to 14 days, assign stops to Morning, Midday, Afternoon, or Evening, and send guides directly from the modal.',
+    },
+    {
+      title: 'Smart Packing Checklist',
+      detail: 'Categorized Essentials, Clothing, and Slow Travel items with live progress bar, custom additions, and one-click check reset.',
+    },
+    {
+      title: 'Travel Budget Estimator',
+      detail: 'Multi-currency calculator (INR, USD, EUR) with Stay, Food, Transit, and Experiences breakdown plus per-person and per-day totals.',
+    },
+    {
+      title: 'Essays & Field Notes Journal',
+      detail: 'Three slow-travel essays paired with a timestamped personal travel log saved locally in the browser.',
+    },
+    {
+      title: 'Evening Mode & JSON Export',
+      detail: 'Persistent Paper / Evening reading theme toggle and one-click JSON snapshot download of the entire trip plan.',
+    },
+  ],
+  storageKeys: [
+    'elsewhere:saved:v1',
+    'elsewhere:trip:v1',
+    'elsewhere:itinerary:v1',
+    'elsewhere:packing:v1',
+    'elsewhere:budget:v1',
+    'elsewhere:notes:v1',
+    'elsewhere:theme:v1',
+  ],
+};
+
 export const DEFAULT_PROJECTS = [
   {
     id: 'studyforge',
