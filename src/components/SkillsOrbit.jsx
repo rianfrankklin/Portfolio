@@ -26,8 +26,8 @@ const SKILL_GROUPS = [
     id: 'tools',
     num: '04',
     title: 'Tools & Craft',
-    summary: 'Version control, visual programming, validation, and deployment',
-    items: ['Git & GitHub', 'Maven', 'Scratch (CS50x)', 'BCrypt Auth', 'Cloud Run', 'GitHub Actions'],
+    summary: 'Version control, browser persistence, visual programming, and deployment',
+    items: ['Git & GitHub', 'Maven', 'Scratch (CS50x)', 'BCrypt Auth', 'Cloud Run', 'GitHub Actions', 'GitHub Pages', 'localStorage'],
   },
 ];
 
