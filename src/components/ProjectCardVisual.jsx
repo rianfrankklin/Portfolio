@@ -75,6 +75,30 @@ export function ProjectCardVisual({ projectId, indexLabel }) {
     );
   }
 
+  if (projectId === 'elsewhere') {
+    return (
+      <div className="pv-box pv-moss" aria-hidden="true">
+        <div className="pv-top mono">
+          <span>{indexLabel} · SLOW ROUTE</span>
+          <span className="pv-pill moss">GitHub Pages ✓</span>
+        </div>
+        <div className="pv-flow">
+          <span className="pv-node">08 GUIDES</span>
+          <span className="pv-arrow">→</span>
+          <span className="pv-node">PLAN</span>
+          <span className="pv-arrow">→</span>
+          <span className="pv-node active">BUDGET</span>
+          <span className="pv-arrow">→</span>
+          <span className="pv-node end">JSON</span>
+        </div>
+        <div className="pv-sub mono">
+          <span>PACKING · JOURNAL · DARK MODE</span>
+          <span>VANILLA JS</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="pv-box pv-accent" aria-hidden="true">
       <div className="pv-top mono">
