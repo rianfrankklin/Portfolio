@@ -28,6 +28,7 @@ export function CommandPalette({
   const actions = useMemo(() => {
     const items = [
       { id: 'sec-work', group: 'Navigate', label: 'Selected Work & Projects', hint: '#work', run: () => { window.location.hash = '#work'; } },
+      { id: 'sec-elsewhere', group: 'Navigate', label: 'Spotlight: Elsewhere Travel Planner', hint: '#elsewhere', run: () => { window.location.hash = '#elsewhere'; } },
       { id: 'sec-lab', group: 'Navigate', label: 'Engineering Lab (Live Demos)', hint: '#lab', run: () => { window.location.hash = '#lab'; } },
       { id: 'sec-skills', group: 'Navigate', label: 'Skills Orbital Constellation', hint: '#skills', run: () => { window.location.hash = '#skills'; } },
       { id: 'sec-courses', group: 'Navigate', label: 'Courses & Certifications', hint: '#courses', run: () => { window.location.hash = '#courses'; } },
