@@ -223,6 +223,23 @@ export const DEFAULT_PROJECTS = [
     isPublished: true,
     order: 3,
   },
+  {
+    id: 'elsewhere',
+    title: 'Elsewhere',
+    summary:
+      'Editorial slow-travel discovery & getaway planner with 8 curated guides, day-by-day itinerary builder, packing checklist, multi-currency budget estimator, field notes journal, and JSON export.',
+    description:
+      'Elsewhere is a zero-dependency, responsive travel planner built with semantic HTML, CSS custom properties, and vanilla JavaScript — designed around calm editorial typography (Playfair Display & DM Sans) with both Paper light and Evening dark reading modes.\n\nHighlights:\n• 8 curated destinations (Vernazza, Kyoto, Lofoten, Azenhas do Mar, Copenhagen, Milos, Hampi, and Oaxaca) with mood filtering, search shortcut (/), sorting, and detailed guide modals.\n• Full client-side planning workbench persisted in localStorage: day-by-day itinerary builder (up to 14 days), categorized packing checklist with progress bar, INR/USD/EUR budget estimator with segmented cost breakdown, slow-travel essays, personal field notes journal, and one-click JSON export.\n• Deployed automatically via GitHub Actions to GitHub Pages (with features.js bundled cleanly in the static artifact).',
+    category: 'Web',
+    year: '2027',
+    role: 'Solo Developer',
+    stack: ['HTML', 'CSS', 'JavaScript', 'localStorage', 'GitHub Pages'],
+    repoUrl: 'https://github.com/rianfrankklin/elsewhere-travel-planner',
+    liveUrl: 'https://rianfrankklin.github.io/elsewhere-travel-planner/',
+    featured: true,
+    isPublished: true,
+    order: 4,
+  },
 ];
 
 export const PROJECT_CATEGORIES = ['All', 'Web', 'Game Dev', 'Systems', 'ML / Data', 'Tools'];
