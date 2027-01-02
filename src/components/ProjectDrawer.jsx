@@ -172,25 +172,26 @@ export function ProjectDrawer({ project, isOwner, onClose, onEdit, onToast }) {
 
               <div style={{ marginBottom: 24 }}>
                 <div className="mono" style={{ color: 'var(--ink-muted)', marginBottom: 10 }}>
-                  Game Screens (Placeholder Previews)
+                  Game Screens (Live Captures)
                 </div>
-                <ul
-                  style={{
-                    margin: 0,
-                    paddingLeft: 18,
-                    color: 'var(--ink-soft)',
-                    lineHeight: 1.65,
-                    display: 'grid',
-                    gap: 6,
-                    fontSize: '0.94rem',
-                  }}
-                >
+                <div className="drawer-screen-grid">
                   {details.gameScreens.map((s) => (
-                    <li key={s.index}>
-                      <strong style={{ color: 'var(--ink)' }}>{s.name}:</strong> {s.caption}
-                    </li>
+                    <figure className="drawer-screen-card" key={s.index}>
+                      {s.image && (
+                        <img
+                          src={s.image}
+                          alt={s.alt || s.name}
+                          className="drawer-screen-img"
+                          loading="lazy"
+                        />
+                      )}
+                      <figcaption>
+                        <strong>{s.index} · {s.name}</strong>
+                        <span>{s.caption}</span>
+                      </figcaption>
+                    </figure>
                   ))}
-                </ul>
+                </div>
               </div>
 
               <div style={{ marginBottom: 24 }}>
